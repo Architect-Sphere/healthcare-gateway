@@ -33,7 +33,8 @@ app.UseCors("AllowAll");
 
 app.UseHttpsRedirection();
 
-// Map YARP routes
+app.MapGet("/health/live", () => Results.Ok(new { status = "live" })).AllowAnonymous();
+app.MapGet("/health/ready", () => Results.Ok(new { status = "ready" })).AllowAnonymous();
 app.MapReverseProxy();
 
 app.Run();
